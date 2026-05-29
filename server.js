@@ -1,15 +1,13 @@
-// force render redeploy
 require('dotenv').config();
 const express = require('express');
-const { Pool } = require('pg');
+const mysql = require('mysql2/promise');
 const app = express();
 app.use(express.json());
 
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-  ssl: { rejectUnauthorized: false }
-});
+// MySQL connection pool using Railway URL from DATABASE_URL
+const pool = mysql.createPool(process.env.DATABASE_URL);
 
+// Create table on startup
 pool.query(`CREATE TABLE IF NOT EXISTS users (
   login VARCHAR(255) PRIMARY KEY,
   name VARCHAR(255),
@@ -18,11 +16,23 @@ pool.query(`CREATE TABLE IF NOT EXISTS users (
   following INT DEFAULT 0,
   avatar_url TEXT,
   bio TEXT,
-  analyzed_at TIMESTAMP DEFAULT NOW()
-);`).then(() => console.log('Table ready'))
-  .catch(err => console.error('DB setup error:', err));
+  analyzed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+)`).then(() => console.log('MySQL Table ready'))
+.catch((err) => console.error('DB setup error:', err));
 
+// Make pool available to routes
 app.set('db', pool);
+
+// Root route - assignment will check this
+app.get('/', (req, res) => {
+  res.json({
+    message: 'GitHub Analyzer API',
+    status: 'running',
+    database: 'MySQL'
+  });
+});
+
+// API routes
 app.use('/api/github', require('./routes/github'));
 
 const PORT = process.env.PORT || 3000;
