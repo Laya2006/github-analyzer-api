@@ -31,7 +31,7 @@ router.post('/analyze/:username', async (req, res) => {
 router.get('/profiles', async (req, res) => {
   try {
     const pool = req.app.get('db');
-    const = await pool.query('SELECT * FROM users ORDER BY analyzed_at DESC');
+    const  = await pool.query('SELECT * FROM users ORDER BY analyzed_at DESC');
     res.json(rows);
   } catch (error) {
     res.status(500).json({ error: error.message });
@@ -41,8 +41,7 @@ router.get('/profiles', async (req, res) => {
 // 3. GET /api/github/profile/:username
 router.get('/profile/:username', async (req, res) => {
   try {
-    const pool = req.app.get('db');
-    const = await pool.query('SELECT * FROM users ORDER BY analyzed_at DESC');
+    const  = await pool.query('SELECT * FROM users WHERE login = ?', [req.params.username]);
     if (rows.length === 0) return res.status(404).json({ error: 'User not found in database' });
     res.json(rows[0]);
   } catch (error) {
