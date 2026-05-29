@@ -42,7 +42,7 @@ router.get('/profiles', async (req, res) => {
 router.get('/profile/:username', async (req, res) => {
   try {
     const pool = req.app.get('db');
-    const [rows] = await pool.query('SELECT * FROM users ORDER BY analyzed_at DESC');
+    const = await pool.query('SELECT * FROM users ORDER BY analyzed_at DESC');
     if (rows.length === 0) return res.status(404).json({ error: 'User not found in database' });
     res.json(rows[0]);
   } catch (error) {
