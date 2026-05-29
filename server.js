@@ -6,7 +6,7 @@ const port = process.env.PORT || 3000;
 
 app.use(express.json());
 
-// Root route for testing
+// THIS IS THE MISSING PART - ROOT ROUTE
 app.get('/', (req, res) => {
   res.json({ 
     message: 'GitHub Analyzer API', 
